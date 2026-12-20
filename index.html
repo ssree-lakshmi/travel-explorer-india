@@ -1,185 +1,187 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Explore India and plan your next journey.">
-<title>Travel Explorer India</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore India, discover beautiful destinations and plan your next journey.">
+  <title>Travel Explorer India</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="navbar">
-<a class="logo" href="#home">TRAVEL<span>EXPLORER.</span></a>
-<nav id="nav">
-<a href="#home">Home</a>
-<a href="#states">Destinations</a>
-<a href="#planner">Plan a Trip</a>
-<a href="#stories">My Stories</a>
-<a href="#about">About</a>
-</nav>
-<a class="navbtn" href="#planner">Plan Your Journey ↗</a>
-<button id="menu">☰</button>
+  <a class="logo" href="#home">TRAVEL<span>EXPLORER.</span></a>
+  <nav id="nav">
+    <a href="#home">Home</a>
+    <a href="#states">Destinations</a>
+    <a href="#planner">Plan a Trip</a>
+    <a href="#stories">My Stories</a>
+    <a href="#about">About</a>
+  </nav>
+  <a class="navbtn" href="#planner">Plan Your Journey ↗</a>
+  <button class="menu-btn" id="menu" aria-label="Toggle navigation">☰</button>
 </header>
 
 <main>
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="eyebrow">DISCOVER THE BEAUTY OF INCREDIBLE INDIA</p>
+      <h1>India, beyond<br>the <i>ordinary.</i></h1>
+      <p class="lead">From Himalayan trails and ancient cities to quiet beaches and colourful villages — find your next story across India.</p>
+      <a class="btn" href="#states">Explore all of India ↗</a>
+    </div>
+    <div class="herofoot">
+      <span>28 STATES · 8 UNION TERRITORIES</span>
+      <span>DISCOVER · EXPLORE · EXPERIENCE</span>
+    </div>
+  </section>
 
-<section class="hero" id="home">
-<div>
-<p class="eyebrow">DISCOVER THE BEAUTY OF INCREDIBLE INDIA</p>
-<h1>India, beyond<br>the <i>ordinary.</i></h1>
-<p class="lead">From Himalayan trails and ancient cities to quiet beaches and colourful villages — find your next story across India.</p>
-<a class="btn" href="#states">Explore all of India ↗</a>
-</div>
-<div class="herofoot">28 STATES · 8 UNION TERRITORIES <span>DISCOVER · EXPLORE · EXPERIENCE</span></div>
-</section>
+  <section class="intro">
+    <p class="eyebrow">A COUNTRY FULL OF STORIES</p>
+    <h2>One country. Endless <i>possibilities.</i></h2>
+    <p>Choose any state or union territory to uncover its landscapes, culture, food and places worth travelling for.</p>
+    <div class="stats">
+      <div><b>28</b><small>States</small></div>
+      <div><b>8</b><small>Union territories</small></div>
+      <div><b>200+</b><small>Places to discover</small></div>
+    </div>
+  </section>
 
-<section class="intro">
-<p class="eyebrow">A COUNTRY FULL OF STORIES</p>
-<h2>One country. Endless <i>possibilities.</i></h2>
-<p>Choose any state or union territory to uncover its landscapes, culture, food and places worth travelling for.</p>
-<div class="stats">
-<b>28<small>States</small></b>
-<b>8<small>Union territories</small></b>
-<b>200+<small>Places to discover</small></b>
-</div>
-</section>
+  <section class="section" id="states">
+    <div class="heading">
+      <div>
+        <p class="eyebrow">EXPLORE EVERY CORNER</p>
+        <h2>Where will you <i>go?</i></h2>
+      </div>
+      <p>Browse every Indian state and union territory — not just the usual tourist spots.</p>
+    </div>
 
-<section class="section" id="states">
-<div class="heading">
-<div>
-<p class="eyebrow">EXPLORE EVERY CORNER</p>
-<h2>Where will you <i>go?</i></h2>
-</div>
-<p>Browse every Indian state and union territory — not just the usual tourist spots.</p>
-</div>
-<div class="filters">
-<input id="search" placeholder="Search state or destination...">
-<select id="region">
-<option value="all">All regions</option>
-<option>North</option>
-<option>South</option>
-<option>East</option>
-<option>West</option>
-<option>Central</option>
-<option>North East</option>
-<option>Union Territory</option>
-</select>
-</div>
-<div class="stategrid" id="stateGrid"></div>
-</section>
+    <div class="filters">
+      <input id="search" type="search" placeholder="Search state or destination...">
+      <select id="region">
+        <option value="all">All regions</option>
+        <option>North</option>
+        <option>South</option>
+        <option>East</option>
+        <option>West</option>
+        <option>Central</option>
+        <option>North East</option>
+        <option>Union Territory</option>
+      </select>
+    </div>
+    <p class="result-count" id="resultCount"></p>
+    <div class="stategrid" id="stateGrid"></div>
+  </section>
 
-<section class="section details" id="details" hidden>
-<div class="heading">
-<div>
-<p class="eyebrow">YOUR DESTINATION GUIDE</p>
-<h2 id="stateTitle"></h2>
-</div>
-<button class="outline" id="close">Close ×</button>
-</div>
-<p id="stateDesc"></p>
-<div class="filters">
-<input id="placeSearch" placeholder="Search places in this state...">
-</div>
-<div class="placegrid" id="places"></div>
-<button class="btn" id="planState">Plan a trip to this destination ↗</button>
-</section>
+  <section class="section details" id="details" hidden>
+    <div class="heading">
+      <div>
+        <p class="eyebrow">YOUR DESTINATION GUIDE</p>
+        <h2 id="stateTitle"></h2>
+      </div>
+      <button class="outline" id="close">Close ×</button>
+    </div>
+    <p id="stateDesc"></p>
+    <div class="filters">
+      <input id="placeSearch" type="search" placeholder="Search places in this destination...">
+    </div>
+    <div class="placegrid" id="places"></div>
+    <button class="btn" id="planState">Plan a trip to this destination ↗</button>
+  </section>
 
-<section class="planner" id="planner">
-<div class="plannerhead">
-<p class="eyebrow">YOUR JOURNEY, YOUR WAY</p>
-<h2>Let's plan your <i>escape.</i></h2>
-<p>Choose a destination, trip length and budget. We'll create a suggested itinerary and estimated cost breakdown.</p>
-</div>
+  <section class="planner" id="planner">
+    <div class="plannerhead">
+      <p class="eyebrow">YOUR JOURNEY, YOUR WAY</p>
+      <h2>Let's plan your <i>escape.</i></h2>
+      <p>Choose a destination, trip length and budget. We'll create a suggested itinerary and estimated cost breakdown.</p>
+    </div>
 
-<form id="tripForm">
-<div class="formgrid">
-<label>State / union territory
-<select id="tripState" required>
-<option value="">Select destination</option>
-</select>
-</label>
-<label>Number of days
-<input id="days" type="number" min="1" max="14" value="3" required>
-</label>
-<label>Number of nights
-<input id="nights" type="number" min="0" max="13" value="2" required>
-</label>
-<label>Total group budget (₹)
-<input id="budget" type="number" min="1000" step="500" value="12000" required>
-</label>
-<label>Number of travellers
-<input id="people" type="number" min="1" max="20" value="2" required>
-</label>
-<label>Travel style
-<select id="style">
-<option value="budget">Budget friendly</option>
-<option value="standard" selected>Comfortable</option>
-<option value="premium">Premium</option>
-</select>
-</label>
-</div>
+    <form id="tripForm">
+      <div class="formgrid">
+        <label>State / union territory
+          <select id="tripState" required>
+            <option value="">Select destination</option>
+          </select>
+        </label>
+        <label>Number of days
+          <input id="days" type="number" min="1" max="14" value="3" required>
+        </label>
+        <label>Number of nights
+          <input id="nights" type="number" min="0" max="13" value="2" required>
+        </label>
+        <label>Total group budget (₹)
+          <input id="budget" type="number" min="1000" step="500" value="12000" required>
+        </label>
+        <label>Number of travellers
+          <input id="people" type="number" min="1" max="20" value="2" required>
+        </label>
+        <label>Travel style
+          <select id="style">
+            <option value="budget">Budget friendly</option>
+            <option value="standard" selected>Comfortable</option>
+            <option value="premium">Premium</option>
+          </select>
+        </label>
+      </div>
+      <p class="note">Estimates cover accommodation, food, local transport and activities. Travel to and from your home city is separate.</p>
+      <button class="btn" type="submit">Generate my travel plan ↗</button>
+    </form>
 
-<p class="note">Estimate covers accommodation, food, local transport and activities. Travel to/from your home city is separate because fares depend on origin and date.</p>
-<button class="btn" type="submit">Generate my travel plan ↗</button>
-</form>
+    <div id="result" hidden>
+      <h2 id="planTitle"></h2>
+      <p id="summary"></p>
+      <div class="stats" id="budgetStats"></div>
+      <h3>Your day-by-day itinerary</h3>
+      <div id="itinerary"></div>
+      <div id="costs"></div>
+      <p class="note">Planning estimate only, not a live quote. Costs vary by season, dates, group size, hotel choice and availability. Check local conditions before booking.</p>
+      <button class="outline" id="print" type="button">Print / Save as PDF</button>
+    </div>
+  </section>
 
-<div id="result" hidden>
-<h2 id="planTitle"></h2>
-<p id="summary"></p>
-<div class="stats" id="budgetStats"></div>
-<h3>Your day-by-day itinerary</h3>
-<div id="itinerary"></div>
-<div id="costs"></div>
-<p class="note">Planning estimate only, not a live quote. Costs vary by season, dates, group size, hotel choice and availability. Check local conditions before booking.</p>
-<button class="outline" id="print">Print / Save as PDF</button>
-</div>
-</section>
+  <section class="section" id="stories">
+    <div class="heading">
+      <div>
+        <p class="eyebrow">MEMORIES FROM THE ROAD</p>
+        <h2>My travel <i>stories.</i></h2>
+      </div>
+      <p>Little moments, beautiful places and memories worth sharing.</p>
+    </div>
+    <article class="story">
+      <img src="about-travel.webp" alt="A travel moment by a river" loading="lazy">
+      <div>
+        <p class="eyebrow">A NEW BEGINNING</p>
+        <h3>Every journey has a first step.</h3>
+        <p>This is where I'll share the places I visit, the people I meet and the moments that make travelling unforgettable.</p>
+      </div>
+    </article>
+  </section>
 
-<section class="section" id="stories">
-<div class="heading">
-<div>
-<p class="eyebrow">MEMORIES FROM THE ROAD</p>
-<h2>My travel <i>stories.</i></h2>
-</div>
-<p>Little moments, beautiful places and memories worth sharing.</p>
-</div>
+  <section class="about" id="about">
+    <img src="about-travel.webp" alt="Personal travel photograph by a river in the hills" loading="lazy">
+    <div>
+      <p class="eyebrow">THE STORY BEHIND THE WEBSITE</p>
+      <h2>A love for travel.<br>A reason to <i>explore.</i></h2>
+      <p>I've always loved travelling and discovering new places. For a long time, I wanted to explore more, but stepping beyond the familiar can feel like a big first step.</p>
+      <p>A friend inspired me to come out of my comfort zone, say yes to new experiences and see what the world has to offer. That encouragement stayed with me.</p>
+      <p>Travel Explorer India grew from that feeling — a place to find destinations, plan journeys and hopefully inspire someone else to take their first step too.</p>
+      <strong>Here's to more journeys. ♡</strong>
+    </div>
+  </section>
 
-<article class="story">
-<img src="about-travel.webp" alt="A travel moment by a river">
-<div>
-<p class="eyebrow">A NEW BEGINNING</p>
-<h3>Every journey has a first step.</h3>
-<p>This is where I'll share the places I visit, the people I meet and the moments that make travelling unforgettable.</p>
-</div>
-</article>
-</section>
-
-<section class="about" id="about">
-<img src="about-travel.webp" alt="Personal travel photograph by a river in the hills">
-<div>
-<p class="eyebrow">THE STORY BEHIND THE WEBSITE</p>
-<h2>A love for travel.<br>A reason to <i>explore.</i></h2>
-<p>I've always loved travelling and discovering new places. For a long time, I wanted to explore more, but stepping beyond the familiar can feel like a big first step.</p>
-<p>A friend inspired me to come out of my comfort zone, say yes to new experiences and see what the world has to offer. That encouragement stayed with me.</p>
-<p>Travel Explorer India grew from that feeling — a place to find destinations, plan journeys and hopefully inspire someone else to take their first step too.</p>
-<strong>Here's to more journeys. ♡</strong>
-</div>
-</section>
-
-<section class="closing">
-<p class="eyebrow">THE WORLD IS WAITING</p>
-<h2>Your next story<br>starts <i>somewhere.</i></h2>
-<a class="btn" href="#planner">Plan your journey ↗</a>
-</section>
-
+  <section class="closing">
+    <p class="eyebrow">THE WORLD IS WAITING</p>
+    <h2>Your next story<br>starts <i>somewhere.</i></h2>
+    <a class="btn" href="#planner">Plan your journey ↗</a>
+  </section>
 </main>
 
 <footer>
-TRAVEL EXPLORER INDIA. · Discover places beyond the ordinary · © 2026
+  TRAVEL EXPLORER INDIA. · Discover places beyond the ordinary · © 2026
 </footer>
 
 <script src="script.js"></script>
