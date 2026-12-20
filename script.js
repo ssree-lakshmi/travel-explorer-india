@@ -1,211 +1,275 @@
+// Travel Explorer India - destination data and image links
 
-const destinations = [
-  {name:"Andhra Pradesh",region:"South",symbol:"🌊",description:"Explore ancient temples, long coastlines, scenic valleys and rich Telugu culture.",places:["Visakhapatnam","Araku Valley","Tirupati","Vijayawada","Lepakshi"]},
-  {name:"Arunachal Pradesh",region:"North East",symbol:"🏔️",description:"Discover Himalayan landscapes, monasteries, mountain villages and beautiful valleys.",places:["Tawang","Ziro Valley","Bomdila","Dirang","Sela Pass"]},
-  {name:"Assam",region:"North East",symbol:"🍃",description:"Experience tea gardens, wildlife, the Brahmaputra River and vibrant Assamese culture.",places:["Kaziranga National Park","Guwahati","Majuli","Sivasagar","Haflong"]},
-  {name:"Bihar",region:"East",symbol:"🏛️",description:"Explore ancient Buddhist heritage, historic cities and important archaeological sites.",places:["Bodh Gaya","Nalanda","Rajgir","Patna","Vaishali"]},
-  {name:"Chhattisgarh",region:"Central",symbol:"🌳",description:"Discover waterfalls, forests, tribal heritage and peaceful natural landscapes.",places:["Chitrakote Falls","Tirathgarh Falls","Jagdalpur","Barnawapara","Sirpur"]},
-  {name:"Goa",region:"West",symbol:"🏖️",description:"Enjoy beautiful beaches, Portuguese heritage, seafood and relaxed coastal life.",places:["Baga Beach","Palolem Beach","Old Goa","Dudhsagar Falls","Fontainhas"]},
-  {name:"Gujarat",region:"West",symbol:"🦁",description:"Discover the white desert, wildlife, colourful festivals and historic architecture.",places:["Rann of Kutch","Statue of Unity","Gir National Park","Somnath","Dwarka"]},
-  {name:"Haryana",region:"North",symbol:"🌾",description:"Explore historic towns, cultural landmarks and nature escapes near Delhi.",places:["Kurukshetra","Sultanpur National Park","Morni Hills","Pinjore Gardens","Sohna"]},
-  {name:"Himachal Pradesh",region:"North",symbol:"🏔️",description:"Find snow-covered mountains, pine forests, hill towns and Himalayan adventures.",places:["Manali","Shimla","Spiti Valley","Dharamshala","Kasol"]},
-  {name:"Jharkhand",region:"East",symbol:"💧",description:"Discover waterfalls, green forests, hills and tribal traditions.",places:["Hundru Falls","Betla National Park","Netarhat","Deoghar","Patratu Valley"]},
-  {name:"Karnataka",region:"South",symbol:"🏰",description:"Explore royal palaces, coffee plantations, ancient ruins and beautiful coastlines.",places:["Hampi","Coorg","Mysuru Palace","Gokarna","Chikmagalur"]},
-  {name:"Kerala",region:"South",symbol:"🌴",description:"Experience backwaters, tea-covered hills, beaches and peaceful green landscapes.",places:["Munnar","Alleppey","Wayanad","Varkala","Thekkady"]},
-  {name:"Madhya Pradesh",region:"Central",symbol:"🐅",description:"Discover ancient temples, tiger reserves, forts and India's remarkable heritage.",places:["Khajuraho","Kanha National Park","Pachmarhi","Ujjain","Orchha"]},
-  {name:"Maharashtra",region:"West",symbol:"⛰️",description:"Explore lively cities, hill stations, historic forts and beautiful coastal escapes.",places:["Mumbai","Lonavala","Mahabaleshwar","Ajanta Caves","Alibaug"]},
-  {name:"Manipur",region:"North East",symbol:"🌺",description:"Discover scenic lakes, green hills and unique cultural traditions.",places:["Loktak Lake","Imphal","Keibul Lamjao","Ukhrul","Moirang"]},
-  {name:"Meghalaya",region:"North East",symbol:"🌧️",description:"Explore living root bridges, waterfalls, caves and misty green hills.",places:["Shillong","Cherrapunji","Dawki","Mawlynnong","Nongriat"]},
-  {name:"Mizoram",region:"North East",symbol:"🌿",description:"Experience quiet mountain towns, green valleys and beautiful viewpoints.",places:["Aizawl","Reiek","Phawngpui","Hmuifang","Vantawng Falls"]},
-  {name:"Nagaland",region:"North East",symbol:"🎭",description:"Discover mountain villages, rich traditions and colourful cultural festivals.",places:["Kohima","Dzukou Valley","Mokokchung","Mon","Khonoma"]},
-  {name:"Odisha",region:"East",symbol:"🛕",description:"Explore ancient temples, peaceful beaches, lakes and classical arts.",places:["Puri","Konark Sun Temple","Chilika Lake","Bhubaneswar","Gopalpur"]},
-  {name:"Punjab",region:"North",symbol:"🌾",description:"Experience vibrant Punjabi culture, historic sites and delicious local food.",places:["Golden Temple","Wagah Border","Anandpur Sahib","Patiala","Kapurthala"]},
-  {name:"Rajasthan",region:"North",symbol:"🏜️",description:"Discover desert landscapes, royal palaces, colourful bazaars and historic forts.",places:["Jaipur","Udaipur","Jaisalmer","Jodhpur","Pushkar"]},
-  {name:"Sikkim",region:"North East",symbol:"🏔️",description:"Enjoy Himalayan views, Buddhist monasteries, alpine lakes and mountain adventures.",places:["Gangtok","Tsomgo Lake","Nathula Pass","Pelling","Lachung"]},
-  {name:"Tamil Nadu",region:"South",symbol:"🛕",description:"Discover ancient Dravidian temples, hill stations, beaches and rich traditions.",places:["Ooty","Kodaikanal","Madurai","Rameswaram","Kanyakumari","Mahabalipuram"]},
-  {name:"Telangana",region:"South",symbol:"🏙️",description:"Explore historic forts, grand monuments, lakes and the modern city of Hyderabad.",places:["Hyderabad","Charminar","Golconda Fort","Warangal","Ramappa Temple"]},
-  {name:"Tripura",region:"North East",symbol:"🌳",description:"Discover royal palaces, lakes, temples and green natural surroundings.",places:["Agartala","Neermahal","Unakoti","Jampui Hills","Sepahijala"]},
-  {name:"Uttar Pradesh",region:"North",symbol:"🕌",description:"Explore iconic monuments, sacred cities and centuries of Indian history.",places:["Agra","Varanasi","Lucknow","Prayagraj","Mathura"]},
-  {name:"Uttarakhand",region:"North",symbol:"🏞️",description:"Discover Himalayan peaks, peaceful hill towns, rivers and trekking routes.",places:["Rishikesh","Nainital","Mussoorie","Auli","Kedarnath"]},
-  {name:"West Bengal",region:"East",symbol:"🚂",description:"Experience Himalayan tea gardens, historic architecture and vibrant city life.",places:["Darjeeling","Kolkata","Sundarbans","Kalimpong","Digha"]},
-
-  {name:"Andaman and Nicobar Islands",region:"Union Territory",symbol:"🏝️",description:"Discover tropical islands, turquoise waters, coral reefs and beautiful beaches.",places:["Swaraj Dweep","Shaheed Dweep","Radhanagar Beach","Port Blair","Baratang"]},
-  {name:"Chandigarh",region:"Union Territory",symbol:"🏙️",description:"Explore planned urban spaces, gardens, architecture and peaceful lakes.",places:["Rock Garden","Sukhna Lake","Rose Garden","Capitol Complex","Sector 17"]},
-  {name:"Dadra and Nagar Haveli and Daman and Diu",region:"Union Territory",symbol:"🌊",description:"Enjoy coastal heritage, beaches, forts and green landscapes.",places:["Diu Fort","Devka Beach","Jampore Beach","Silvassa","Vanganga Garden"]},
-  {name:"Delhi",region:"Union Territory",symbol:"🏛️",description:"Explore India's capital, its historic monuments, museums and lively markets.",places:["India Gate","Red Fort","Qutub Minar","Humayun's Tomb","Lotus Temple"]},
-  {name:"Jammu and Kashmir",region:"Union Territory",symbol:"❄️",description:"Discover beautiful valleys, lakes, mountain scenery and historic gardens.",places:["Srinagar","Gulmarg","Pahalgam","Sonamarg","Doodhpathri"]},
-  {name:"Ladakh",region:"Union Territory",symbol:"🏔️",description:"Experience dramatic high-altitude landscapes, monasteries and clear mountain lakes.",places:["Pangong Lake","Nubra Valley","Leh","Tso Moriri","Magnetic Hill"]},
-  {name:"Lakshadweep",region:"Union Territory",symbol:"🐠",description:"Discover coral islands, clear lagoons, water activities and quiet beaches.",places:["Agatti Island","Bangaram Island","Kavaratti","Kalpeni","Kadmat"]},
-  {name:"Puducherry",region:"Union Territory",symbol:"🌺",description:"Enjoy French colonial streets, seaside promenades, cafés and peaceful beaches.",places:["White Town","Paradise Beach","Auroville","Promenade Beach","Serenity Beach"]}
+const photoIds = [
+"photo-1566073771259-6a8506099945","photo-1518005020951-eccb494ad742",
+"photo-1500530855697-b586d89ba3ee","photo-1524492412937-b28074a5d7da",
+"photo-1500534623283-312aade485b7","photo-1512343879784-a960bf40e7f2",
+"photo-1514222134-b57cbb8ce073","photo-1500534314209-a25ab782d3f5",
+"photo-1501785888041-af3ef285b470","photo-1470770841072-f978cf4d019e",
+"photo-1524492412937-b28074a5d7da","photo-1507525428034-b723cf961d3e",
+"photo-1518709268805-4e9042af9f23","photo-1518509562904-e7ef99cdcc86",
+"photo-1464822759023-fed622ff2c3b","photo-1472396961693-142e6e269027",
+"photo-1441974231531-c6227db76b6e","photo-1500530855697-b586d89ba3ee",
+"photo-1470252649378-9c29740c9fa8","photo-1519817650390-64a93db51149",
+"photo-1518005020951-eccb494ad742","photo-1464822759023-fed622ff2c3b",
+"photo-1500534623283-312aade485b7","photo-1512343879784-a960bf40e7f2",
+"photo-1524492412937-b28074a5d7da","photo-1500530855697-b586d89ba3ee",
+"photo-1470770841072-f978cf4d019e","photo-1501785888041-af3ef285b470",
+"photo-1507525428034-b723cf961d3e","photo-1518509562904-e7ef99cdcc86",
+"photo-1518005020951-eccb494ad742","photo-1464822759023-fed622ff2c3b",
+"photo-1500534314209-a25ab782d3f5","photo-1470252649378-9c29740c9fa8",
+"photo-1500534623283-312aade485b7","photo-1507525428034-b723cf961d3e"
 ];
 
-const stateGrid = document.getElementById("stateGrid");
-const searchInput = document.getElementById("search");
-const regionSelect = document.getElementById("region");
-const resultCount = document.getElementById("resultCount");
-const details = document.getElementById("details");
-const tripState = document.getElementById("tripState");
+const raw = [
+["Andhra Pradesh","South","Explore ancient temples, long coastlines, scenic valleys and rich Telugu culture.","Visakhapatnam|Araku Valley|Tirupati|Vijayawada|Lepakshi"],
+["Arunachal Pradesh","North East","Discover Himalayan landscapes, monasteries, mountain villages and beautiful valleys.","Tawang|Ziro Valley|Bomdila|Dirang|Sela Pass"],
+["Assam","North East","Experience tea gardens, wildlife, the Brahmaputra River and vibrant Assamese culture.","Kaziranga National Park|Guwahati|Majuli|Sivasagar|Haflong"],
+["Bihar","East","Explore ancient Buddhist heritage, historic cities and important archaeological sites.","Bodh Gaya|Nalanda|Rajgir|Patna|Vaishali"],
+["Chhattisgarh","Central","Discover waterfalls, forests, tribal heritage and peaceful natural landscapes.","Chitrakote Falls|Tirathgarh Falls|Jagdalpur|Barnawapara|Sirpur"],
+["Goa","West","Enjoy beautiful beaches, Portuguese heritage, seafood and relaxed coastal life.","Baga Beach|Palolem Beach|Old Goa|Dudhsagar Falls|Fontainhas"],
+["Gujarat","West","Discover the white desert, wildlife, colourful festivals and historic architecture.","Rann of Kutch|Statue of Unity|Gir National Park|Somnath|Dwarka"],
+["Haryana","North","Explore historic towns, cultural landmarks and nature escapes near Delhi.","Kurukshetra|Sultanpur National Park|Morni Hills|Pinjore Gardens|Sohna"],
+["Himachal Pradesh","North","Find snow-covered mountains, pine forests, hill towns and Himalayan adventures.","Manali|Shimla|Spiti Valley|Dharamshala|Kasol"],
+["Jharkhand","East","Discover waterfalls, green forests, hills and tribal traditions.","Hundru Falls|Betla National Park|Netarhat|Deoghar|Patratu Valley"],
+["Karnataka","South","Explore royal palaces, coffee plantations, ancient ruins and beautiful coastlines.","Hampi|Coorg|Mysuru Palace|Gokarna|Chikmagalur"],
+["Kerala","South","Experience backwaters, tea-covered hills, beaches and peaceful green landscapes.","Munnar|Alleppey|Wayanad|Varkala|Thekkady"],
+["Madhya Pradesh","Central","Discover ancient temples, tiger reserves, forts and India's remarkable heritage.","Khajuraho|Kanha National Park|Pachmarhi|Ujjain|Orchha"],
+["Maharashtra","West","Explore lively cities, hill stations, historic forts and beautiful coastal escapes.","Mumbai|Lonavala|Mahabaleshwar|Ajanta Caves|Alibaug"],
+["Manipur","North East","Discover scenic lakes, green hills and unique cultural traditions.","Loktak Lake|Imphal|Keibul Lamjao|Ukhrul|Moirang"],
+["Meghalaya","North East","Explore living root bridges, waterfalls, caves and misty green hills.","Shillong|Cherrapunji|Dawki|Mawlynnong|Nongriat"],
+["Mizoram","North East","Experience quiet mountain towns, green valleys and beautiful viewpoints.","Aizawl|Reiek|Phawngpui|Hmuifang|Vantawng Falls"],
+["Nagaland","North East","Discover mountain villages, rich traditions and colourful cultural festivals.","Kohima|Dzukou Valley|Mokokchung|Mon|Khonoma"],
+["Odisha","East","Explore ancient temples, peaceful beaches, lakes and classical arts.","Puri|Konark Sun Temple|Chilika Lake|Bhubaneswar|Gopalpur"],
+["Punjab","North","Experience vibrant Punjabi culture, historic sites and delicious local food.","Golden Temple|Wagah Border|Anandpur Sahib|Patiala|Kapurthala"],
+["Rajasthan","North","Discover desert landscapes, royal palaces, colourful bazaars and historic forts.","Jaipur|Udaipur|Jaisalmer|Jodhpur|Pushkar"],
+["Sikkim","North East","Enjoy Himalayan views, Buddhist monasteries, alpine lakes and mountain adventures.","Gangtok|Tsomgo Lake|Nathula Pass|Pelling|Lachung"],
+["Tamil Nadu","South","Discover ancient Dravidian temples, hill stations, beaches and rich traditions.","Ooty|Kodaikanal|Madurai|Rameswaram|Kanyakumari|Mahabalipuram"],
+["Telangana","South","Explore historic forts, grand monuments, lakes and the modern city of Hyderabad.","Hyderabad|Charminar|Golconda Fort|Warangal|Ramappa Temple"],
+["Tripura","North East","Discover royal palaces, lakes, temples and green natural surroundings.","Agartala|Neermahal|Unakoti|Jampui Hills|Sepahijala"],
+["Uttar Pradesh","North","Explore iconic monuments, sacred cities and centuries of Indian history.","Agra|Varanasi|Lucknow|Prayagraj|Mathura"],
+["Uttarakhand","North","Discover Himalayan peaks, peaceful hill towns, rivers and trekking routes.","Rishikesh|Nainital|Mussoorie|Auli|Kedarnath"],
+["West Bengal","East","Experience Himalayan tea gardens, historic architecture and vibrant city life.","Darjeeling|Kolkata|Sundarbans|Kalimpong|Digha"],
+["Andaman and Nicobar Islands","Union Territory","Discover tropical islands, turquoise waters, coral reefs and beautiful beaches.","Swaraj Dweep|Shaheed Dweep|Radhanagar Beach|Port Blair|Baratang"],
+["Chandigarh","Union Territory","Explore planned urban spaces, gardens, architecture and peaceful lakes.","Rock Garden|Sukhna Lake|Rose Garden|Capitol Complex|Sector 17"],
+["Dadra and Nagar Haveli and Daman and Diu","Union Territory","Enjoy coastal heritage, beaches, forts and green landscapes.","Diu Fort|Devka Beach|Jampore Beach|Silvassa|Vanganga Garden"],
+["Delhi","Union Territory","Explore India's capital, its historic monuments, museums and lively markets.","India Gate|Red Fort|Qutub Minar|Humayun's Tomb|Lotus Temple"],
+["Jammu and Kashmir","Union Territory","Discover beautiful valleys, lakes, mountain scenery and historic gardens.","Srinagar|Gulmarg|Pahalgam|Sonamarg|Doodhpathri"],
+["Ladakh","Union Territory","Experience dramatic high-altitude landscapes, monasteries and clear mountain lakes.","Pangong Lake|Nubra Valley|Leh|Tso Moriri|Magnetic Hill"],
+["Lakshadweep","Union Territory","Discover coral islands, clear lagoons, water activities and quiet beaches.","Agatti Island|Bangaram Island|Kavaratti|Kalpeni|Kadmat"],
+["Puducherry","Union Territory","Enjoy French colonial streets, seaside promenades, cafés and peaceful beaches.","White Town|Paradise Beach|Auroville|Promenade Beach|Serenity Beach"]
+];
+
+const destinations = raw.map((r, i) => ({
+  name: r[0],
+  region: r[1],
+  description: r[2],
+  places: r[3].split("|"),
+  image: `https://images.unsplash.com/${photoIds[i]}?auto=format&fit=crop&w=900&q=80`
+}));
+
+const $ = id => document.getElementById(id);
+const stateGrid = $("stateGrid");
+const searchInput = $("search");
+const regionSelect = $("region");
+const details = $("details");
+const tripState = $("tripState");
 
 let selectedDestination = null;
 
 function renderDestinations() {
-  const search = searchInput.value.trim().toLowerCase();
+  const q = searchInput.value.trim().toLowerCase();
   const region = regionSelect.value;
 
-  const filtered = destinations.filter(destination => {
-    const matchesSearch =
-      destination.name.toLowerCase().includes(search) ||
-      destination.places.some(place => place.toLowerCase().includes(search));
-
-    const matchesRegion =
-      region === "all" || destination.region === region;
-
-    return matchesSearch && matchesRegion;
-  });
+  const filtered = destinations.filter(d =>
+    (d.name.toLowerCase().includes(q) ||
+     d.places.some(p => p.toLowerCase().includes(q))) &&
+    (region === "all" || d.region === region)
+  );
 
   stateGrid.replaceChildren();
-  resultCount.textContent = `Showing ${filtered.length} of ${destinations.length} destinations`;
+  $("resultCount").textContent =
+    `Showing ${filtered.length} of ${destinations.length} destinations`;
 
-  if (filtered.length === 0) {
-    const message = document.createElement("p");
-    message.textContent = "No destinations found. Try another search.";
-    stateGrid.appendChild(message);
+  if (!filtered.length) {
+    stateGrid.textContent = "No destinations found. Try another search.";
     return;
   }
 
-  filtered.forEach(destination => {
+  filtered.forEach(d => {
     const card = document.createElement("button");
     card.type = "button";
     card.className = "state-card";
 
-    const symbol = document.createElement("span");
-    symbol.className = "symbol";
-    symbol.textContent = destination.symbol;
+    const img = document.createElement("img");
+    img.src = d.image;
+    img.alt = `Scenery representing ${d.name}`;
+    img.loading = "lazy";
+
+    img.onerror = () => {
+      img.src = "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80";
+    };
+
+    const copy = document.createElement("span");
+    copy.className = "card-copy";
 
     const title = document.createElement("h3");
-    title.textContent = destination.name;
+    title.textContent = d.name;
 
     const regionText = document.createElement("p");
-    regionText.textContent = destination.region;
+    regionText.textContent = d.region;
 
     const explore = document.createElement("span");
     explore.className = "explore";
     explore.textContent = "Explore destination ↗";
 
-    card.append(symbol, title, regionText, explore);
-    card.addEventListener("click", () => showDestination(destination));
-    stateGrid.appendChild(card);
+    copy.append(title, regionText, explore);
+    card.append(img, copy);
+
+    card.addEventListener("click", () => showDestination(d));
+    stateGrid.append(card);
   });
 }
 
-function showDestination(destination) {
-  selectedDestination = destination;
-  document.getElementById("stateTitle").textContent = destination.name;
-  document.getElementById("stateDesc").textContent = destination.description;
-
-  const placeSearch = document.getElementById("placeSearch");
-  placeSearch.value = "";
-  renderPlaces(destination.places);
-
+function showDestination(d) {
+  selectedDestination = d;
+  $("stateTitle").textContent = d.name;
+  $("stateDesc").textContent = d.description;
+  $("placeSearch").value = "";
+  renderPlaces(d.places);
   details.hidden = false;
   details.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function renderPlaces(places) {
-  const container = document.getElementById("places");
-  const query = document.getElementById("placeSearch").value.trim().toLowerCase();
+  const box = $("places");
+  const q = $("placeSearch").value.trim().toLowerCase();
 
-  container.replaceChildren();
+  box.replaceChildren();
 
-  const filtered = places.filter(place => place.toLowerCase().includes(query));
+  const list = places.filter(p => p.toLowerCase().includes(q));
 
-  if (!filtered.length) {
-    const message = document.createElement("p");
-    message.textContent = "No matching places found.";
-    container.appendChild(message);
+  if (!list.length) {
+    box.textContent = "No matching places found.";
     return;
   }
 
-  filtered.forEach((place, index) => {
-    const card = document.createElement("article");
-    card.className = "place-card";
+  list.forEach(p => {
+    const article = document.createElement("article");
+    article.className = "place-card";
 
-    const title = document.createElement("h3");
-    title.textContent = place;
+    const h = document.createElement("h3");
+    h.textContent = p;
 
-    const description = document.createElement("p");
-    description.textContent = `Place ${index + 1} to explore in ${selectedDestination.name}.`;
+    const para = document.createElement("p");
+    para.textContent = `A place to discover in ${selectedDestination.name}.`;
 
-    card.append(title, description);
-    container.appendChild(card);
+    article.append(h, para);
+    box.append(article);
   });
 }
 
-destinations.forEach(destination => {
+// Add all destinations to the trip planner dropdown.
+destinations.forEach(d => {
   const option = document.createElement("option");
-  option.value = destination.name;
-  option.textContent = destination.name;
-  tripState.appendChild(option);
+  option.value = d.name;
+  option.textContent = d.name;
+  tripState.append(option);
 });
 
+// Search and region filters.
 searchInput.addEventListener("input", renderDestinations);
 regionSelect.addEventListener("change", renderDestinations);
 
-document.getElementById("close").addEventListener("click", () => {
+// Destination detail controls.
+$("close").addEventListener("click", () => {
   details.hidden = true;
-  document.getElementById("states").scrollIntoView({ behavior: "smooth" });
+  $("states").scrollIntoView({ behavior: "smooth" });
 });
 
-document.getElementById("placeSearch").addEventListener("input", () => {
+$("placeSearch").addEventListener("input", () => {
   if (selectedDestination) {
     renderPlaces(selectedDestination.places);
   }
 });
 
-document.getElementById("planState").addEventListener("click", () => {
-  if (!selectedDestination) return;
-  tripState.value = selectedDestination.name;
-  document.getElementById("planner").scrollIntoView({ behavior: "smooth" });
+$("planState").addEventListener("click", () => {
+  if (selectedDestination) {
+    tripState.value = selectedDestination.name;
+    $("planner").scrollIntoView({ behavior: "smooth" });
+  }
 });
 
-const menuButton = document.getElementById("menu");
-const nav = document.getElementById("nav");
+// Mobile navigation.
+const nav = $("nav");
 
-menuButton.addEventListener("click", () => {
+$("menu").addEventListener("click", () => {
   nav.classList.toggle("open");
 });
 
-nav.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => nav.classList.remove("open"));
+nav.querySelectorAll("a").forEach(a => {
+  a.addEventListener("click", () => nav.classList.remove("open"));
 });
 
+// Suggested itinerary ideas.
 const itineraryIdeas = {
-  "Tamil Nadu": ["Explore a historic temple and local market", "Visit a hill station or scenic coastal destination", "Enjoy local cuisine and a relaxed sightseeing day"],
-  "Kerala": ["Explore backwaters and local villages", "Visit tea gardens and scenic viewpoints", "Enjoy a beach or nature experience"],
-  "Himachal Pradesh": ["Explore the hill town and nearby viewpoints", "Visit mountain valleys and local attractions", "Enjoy a relaxed nature and café day"],
-  "Rajasthan": ["Explore a historic fort and palace", "Visit local markets and cultural attractions", "Enjoy traditional food and a heritage walk"],
-  "Goa": ["Explore beaches and the coastline", "Visit heritage sites and local markets", "Enjoy a relaxed beach day"],
-  "Meghalaya": ["Explore waterfalls and viewpoints", "Visit caves or a living root bridge", "Enjoy scenic drives and local food"],
-  "Uttarakhand": ["Explore a hill town and nearby viewpoints", "Visit a river, lake or mountain attraction", "Enjoy a nature walk and local cuisine"],
-  "Ladakh": ["Explore Leh and nearby monasteries", "Visit a high-altitude lake or valley, subject to conditions", "Enjoy mountain views and local culture"]
+  "Tamil Nadu": [
+    "Explore a historic temple and local market",
+    "Visit a hill station or scenic coastal destination",
+    "Enjoy local cuisine and a relaxed sightseeing day"
+  ],
+  "Kerala": [
+    "Explore backwaters and local villages",
+    "Visit tea gardens and scenic viewpoints",
+    "Enjoy a beach or nature experience"
+  ],
+  "Himachal Pradesh": [
+    "Explore the hill town and nearby viewpoints",
+    "Visit mountain valleys and local attractions",
+    "Enjoy a relaxed nature and café day"
+  ],
+  "Rajasthan": [
+    "Explore a historic fort and palace",
+    "Visit local markets and cultural attractions",
+    "Enjoy traditional food and a heritage walk"
+  ],
+  "Goa": [
+    "Explore beaches and the coastline",
+    "Visit heritage sites and local markets",
+    "Enjoy a relaxed beach day"
+  ],
+  "Meghalaya": [
+    "Explore waterfalls and viewpoints",
+    "Visit caves or a living root bridge",
+    "Enjoy scenic drives and local food"
+  ],
+  "Uttarakhand": [
+    "Explore a hill town and nearby viewpoints",
+    "Visit a river, lake or mountain attraction",
+    "Enjoy a nature walk and local cuisine"
+  ],
+  "Ladakh": [
+    "Explore Leh and nearby monasteries",
+    "Visit a high-altitude lake or valley, subject to conditions",
+    "Enjoy mountain views and local culture"
+  ]
 };
 
-function formatRupees(value) {
-  return "₹" + Math.round(value).toLocaleString("en-IN");
-}
+const rupees = n => "₹" + Math.round(n).toLocaleString("en-IN");
 
-document.getElementById("tripForm").addEventListener("submit", event => {
-  event.preventDefault();
+// Generate the travel plan.
+$("tripForm").addEventListener("submit", e => {
+  e.preventDefault();
 
-  const destination = destinations.find(item => item.name === tripState.value);
-  const days = Number(document.getElementById("days").value);
-  const nights = Number(document.getElementById("nights").value);
-  const budget = Number(document.getElementById("budget").value);
-  const people = Number(document.getElementById("people").value);
-  const style = document.getElementById("style").value;
+  const d = destinations.find(x => x.name === tripState.value);
+  const days = Number($("days").value);
+  const nights = Number($("nights").value);
+  const budget = Number($("budget").value);
+  const people = Number($("people").value);
+  const style = $("style").value;
 
-  if (!destination || days < 1 || days > 14 || nights < 0 || nights > 13 ||
-      budget < 1000 || people < 1 || people > 20) {
+  if (!d || days < 1 || days > 14 || nights < 0 ||
+      nights > 13 || budget < 1000 || people < 1 || people > 20) {
     alert("Please check your trip details and enter valid values.");
     return;
   }
@@ -217,105 +281,101 @@ document.getElementById("tripForm").addEventListener("submit", event => {
   }[style];
 
   const perPersonPerDay = 1800 * multiplier;
-  const estimatedTotal = perPersonPerDay * days * people;
+  const total = perPersonPerDay * days * people;
   const accommodation = perPersonPerDay * 0.35 * nights * people;
   const food = perPersonPerDay * 0.25 * days * people;
   const transport = perPersonPerDay * 0.20 * days * people;
   const activities = perPersonPerDay * 0.20 * days * people;
 
-  document.getElementById("planTitle").textContent =
-    `Your ${destination.name} escape`;
-
-  document.getElementById("summary").textContent =
+  $("planTitle").textContent = `Your ${d.name} escape`;
+  $("summary").textContent =
     `${days} days, ${nights} nights for ${people} traveller(s) · ${style} travel style.`;
 
-  const budgetStats = document.getElementById("budgetStats");
-  budgetStats.replaceChildren();
+  // Budget summary.
+  const stats = $("budgetStats");
+  stats.replaceChildren();
 
   [
-    ["Estimated trip cost", formatRupees(estimatedTotal)],
-    ["Your group budget", formatRupees(budget)],
-    ["Estimated per person", formatRupees(estimatedTotal / people)]
+    ["Estimated trip cost", rupees(total)],
+    ["Your group budget", rupees(budget)],
+    ["Estimated per person", rupees(total / people)]
   ].forEach(([label, value]) => {
     const item = document.createElement("div");
-    const amount = document.createElement("b");
-    amount.textContent = value;
-    const caption = document.createElement("small");
-    caption.textContent = label;
-    item.append(amount, caption);
-    budgetStats.appendChild(item);
+    const b = document.createElement("b");
+    const small = document.createElement("small");
+
+    b.textContent = value;
+    small.textContent = label;
+
+    item.append(b, small);
+    stats.append(item);
   });
 
-  const itinerary = document.getElementById("itinerary");
+  // Day-by-day itinerary.
+  const itinerary = $("itinerary");
   itinerary.replaceChildren();
 
-  const ideas = itineraryIdeas[destination.name] || [
-    `Explore the main attractions of ${destination.name}`,
-    `Visit ${destination.places[0]} and nearby places`,
-    `Enjoy local food, culture and sightseeing`
+  const ideas = itineraryIdeas[d.name] || [
+    `Explore the main attractions of ${d.name}`,
+    `Visit ${d.places[0]} and nearby places`,
+    "Enjoy local food, culture and sightseeing"
   ];
 
   for (let day = 1; day <= days; day++) {
-    const item = document.createElement("article");
-    item.className = "itinerary-day";
+    const article = document.createElement("article");
+    const h = document.createElement("h4");
+    const p = document.createElement("p");
 
-    const heading = document.createElement("h4");
-    heading.textContent = `DAY ${day}`;
+    article.className = "itinerary-day";
+    h.textContent = `DAY ${day}`;
+    p.textContent = ideas[(day - 1) % ideas.length];
 
-    const description = document.createElement("p");
-    description.textContent = ideas[(day - 1) % ideas.length];
-
-    item.append(heading, description);
-    itinerary.appendChild(item);
+    article.append(h, p);
+    itinerary.append(article);
   }
 
-  const costs = document.getElementById("costs");
-  costs.replaceChildren();
-
+  // Estimated expense table.
+  const costs = $("costs");
   const table = document.createElement("table");
   table.className = "cost-table";
 
-  const rows = [
+  [
     ["Expense", "Estimated cost"],
-    ["Accommodation", formatRupees(accommodation)],
-    ["Food", formatRupees(food)],
-    ["Local transport", formatRupees(transport)],
-    ["Activities and sightseeing", formatRupees(activities)],
-    ["Total estimate", formatRupees(estimatedTotal)]
-  ];
-
-  rows.forEach((row, index) => {
+    ["Accommodation", rupees(accommodation)],
+    ["Food", rupees(food)],
+    ["Local transport", rupees(transport)],
+    ["Activities and sightseeing", rupees(activities)],
+    ["Total estimate", rupees(total)]
+  ].forEach((row, i) => {
     const tr = document.createElement("tr");
+
     row.forEach(value => {
-      const cell = document.createElement(index === 0 ? "th" : "td");
+      const cell = document.createElement(i === 0 ? "th" : "td");
       cell.textContent = value;
-      tr.appendChild(cell);
+      tr.append(cell);
     });
-    table.appendChild(tr);
+
+    table.append(tr);
   });
 
-  costs.appendChild(table);
+  costs.replaceChildren(table);
 
-  const budgetMessage = document.createElement("p");
-  budgetMessage.style.marginTop = "20px";
-  budgetMessage.style.fontWeight = "600";
+  const message = document.createElement("p");
+  message.style.marginTop = "20px";
+  message.style.fontWeight = "600";
 
-  if (budget >= estimatedTotal) {
-    budgetMessage.textContent = "Your budget looks sufficient for this estimated trip.";
-  } else {
-    budgetMessage.textContent =
-      `Your estimated trip is ${formatRupees(estimatedTotal - budget)} above your budget. Consider reducing the trip length or choosing a lower-cost travel style.`;
-  }
+  message.textContent = budget >= total
+    ? "Your budget looks sufficient for this estimated trip."
+    : `Your estimated trip is ${rupees(total - budget)} above your budget. Consider reducing the trip length or choosing a lower-cost travel style.`;
 
-  costs.appendChild(budgetMessage);
+  costs.append(message);
 
-  const result = document.getElementById("result");
-  result.hidden = false;
-  result.scrollIntoView({ behavior: "smooth", block: "start" });
+  $("result").hidden = false;
+  $("result").scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
-document.getElementById("print").addEventListener("click", () => {
-  window.print();
-});
+// Print or save the travel plan as PDF.
+$("print").addEventListener("click", () => window.print());
 
+// Load all destination cards.
 renderDestinations();
